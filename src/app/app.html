@@ -1,0 +1,92 @@
+<div class="container premium-box">
+  <div id="profileForm">
+    <form [formGroup]="profileForm">
+      <table>
+        <tr>
+          <td>
+            <label class="required-label" for="name">Name: </label>
+          </td>
+          <td>
+            <input id="name" type="text" formControlName="name" />
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <label class="required-label" for="age">Age Next Birthday: </label>
+          </td>
+          <td>
+            <input id="age" type="number" formControlName="age" />
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <label class="required-label" for="dob">Date of Birth (mm/YYYY): </label>
+          </td>
+          <td>
+            <input id="dob" formControlName="dob" type="date">
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <label class="required-label" for="occupation">Usual Occupation: </label>
+          </td>
+          <td>
+            <select id="occupation" name="occupation" formControlName="occupation" (change)="onSelectionChange($event)">
+              <option *ngFor="let item of occupationList" [value]="item.value">{{ item.label }}</option>
+            </select>
+
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <label class="required-label" for="sumIsured">Death – Sum Insured: </label>
+          </td>
+          <td>
+            <input id="sumIsured" type="number" formControlName="sumIsured" />
+          </td>
+        </tr>
+
+
+      </table>
+      <div class="row deathPremium">
+        <span *ngIf="deathPremium > 0">
+          Death Premium : {{deathPremium}}
+        </span>
+      </div>
+    </form>
+  </div>
+
+  <div id="occupationRating">
+    <table>
+      <tr>
+        <th>Occupation</th>
+        <th>Rating</th>
+      </tr>
+      <tr *ngFor="let item of occupationRatingList">
+        <td>{{item.value}}</td>
+        <td>{{item.label}}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div id="rating">
+    <table>
+      <tr>
+        <th>Rating</th>
+        <th>Factor</th>
+      </tr>
+      <tr *ngFor="let item of rating">
+        <td>{{item.label}}</td>
+        <td>{{item.value}}</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+
+
+<router-outlet />

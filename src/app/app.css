@@ -1,0 +1,29 @@
+.premium-box{
+    margin-top: 20px;
+    margin-left: 20px;
+}
+::ng-deep #profileForm table {
+    border-collapse: separate;
+    border-spacing: 0 1em;
+}
+::ng-deep #occupationRating table tr th, #occupationRating  table tr td,
+#rating table tr th, #rating  table tr td{
+    border: 1px solid black;
+}
+
+::ng-deep #occupationRating, #rating {
+    margin-top: 50px;
+    margin-bottom: 25px;
+}
+
+.required-label::after {
+      content: " *"; /* Adds a space and an asterisk */
+      color: red;    /* Styles the asterisk in red */
+      margin-left: 4px; /* Optional: adds a small space between label and asterisk */
+}
+
+.deathPremium{
+    margin-top: 30px;
+    color: green;
+    font-weight:bold
+}
